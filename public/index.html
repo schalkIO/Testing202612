@@ -1,42 +1,79 @@
 <!doctype html>
-<html lang="en">
+<html lang="de" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hello, World!</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: ui-monospace, monospace;
-      background: #101725;
-      color: #f1f6ff;
-    }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-    }
-
-    main {
-      padding: 2rem;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 8vw, 6rem);
-      letter-spacing: -.07em;
-    }
-
-    h1 span {
-      color: #7df1c4;
-    }
-  </style>
+  <meta name="description" content="Interaktive Demos für CSS, Canvas und Browser-APIs.">
+  <title>Hello, World! — Web Playground</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Hello, World<span>!</span></h1>
+  <header class="bar wrap">
+    <a class="brand" href="#top"><span aria-hidden="true">&gt;_</span> Hello World</a>
+    <button id="theme" type="button" aria-pressed="false">Helles Design</button>
+  </header>
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div>
+        <h1>Hello,<br>World<span>!</span></h1>
+        <p>Spiel mit Farben, zeichne im Browser und probiere native Web-APIs direkt aus.</p>
+        <a class="start" href="#demos">Demos ausprobieren</a>
+      </div>
+      <div class="palette">
+        <div class="preview" aria-hidden="true"><span>Hello!</span></div>
+        <label for="accent">Akzentfarbe</label>
+        <div class="row"><input type="color" id="accent" value="#b8fa72"><output id="hex" for="accent">#B8FA72</output><button id="copy">Kopieren</button></div>
+        <small id="copy-status" role="status"></small>
+      </div>
+    </section>
+    <h2 id="demos">Web-Demos</h2>
+    <div class="grid">
+      <section class="card drawing">
+        <h3>Zeichenfläche</h3>
+        <p>Zeichne mit Maus, Finger oder Pfeiltasten.</p>
+        <canvas id="canvas" width="760" height="300" tabindex="0" aria-label="Zeichenfläche. Pfeiltasten zeichnen ab der Mitte.">Dein Browser unterstützt Canvas nicht.</canvas>
+        <div class="row"><button id="clear">Leeren</button><button id="download">Als PNG speichern</button></div>
+      </section>
+      <section class="card">
+        <h3>Notiz</h3>
+        <p>Bleibt in diesem Browser gespeichert.</p>
+        <label for="note">Dein Text</label>
+        <textarea id="note" rows="4" maxlength="500" placeholder="Hallo, Browser!"></textarea>
+        <small id="note-status" role="status"></small>
+      </section>
+      <section class="card">
+        <h3>Stoppuhr</h3>
+        <p>Miss die Zeit zwischen Start und Pause.</p>
+        <output class="timer" id="time" aria-live="off">00:00.0</output>
+        <div class="row"><button id="timer">Start</button><button id="reset">Zurücksetzen</button></div>
+      </section>
+      <section class="card">
+        <h3>Bildvorschau</h3>
+        <p>Öffne ein Bild von deinem Gerät. Die Datei bleibt lokal.</p>
+        <label class="picker" for="image">Bild auswählen</label>
+        <input id="image" type="file" accept="image/*">
+        <img id="preview" alt="Vorschau der ausgewählten Datei" hidden>
+        <small id="image-status" role="status"></small>
+      </section>
+      <section class="card">
+        <h3>Dialog</h3>
+        <p>Ein Browser-Dialog mit Fokussteuerung und Escape-Taste.</p>
+        <button id="open-dialog">Dialog öffnen</button>
+        <dialog aria-labelledby="dialog-title">
+          <h3 id="dialog-title">Hallo aus dem Dialog!</h3>
+          <p>Schliesse das Fenster mit dem Button oder mit Escape.</p>
+          <form method="dialog"><button autofocus>Schliessen</button></form>
+        </dialog>
+      </section>
+      <section class="card">
+        <h3>Browser-Fenster</h3>
+        <p>Ändere die Fenstergrösse und sieh die Werte live.</p>
+        <output id="viewport" class="timer" aria-live="off"></output>
+        <small id="connection" role="status"></small>
+      </section>
+    </div>
   </main>
+  <footer class="wrap"><a href="https://github.com/schalkIO/Testing202612">Quellcode auf GitHub</a></footer>
 </body>
 </html>
