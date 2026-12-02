@@ -1,0 +1,12 @@
+name = "testing202612"
+main = "worker.mjs"
+compatibility_date = "2026-12-02"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"

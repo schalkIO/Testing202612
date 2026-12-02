@@ -204,3 +204,38 @@ window.addEventListener("online", showConnection);
 window.addEventListener("offline", showConnection);
 showViewport();
 showConnection();
+
+const count = element("count");
+const countAdd = element("count-add");
+const countRefresh = element("count-refresh");
+const countStatus = element("count-status");
+const formatCount = new Intl.NumberFormat("de-CH");
+let counterReady = false;
+
+async function updateCounter(method = "GET") {
+  countAdd.disabled = true;
+  countRefresh.disabled = true;
+  countStatus.textContent = "Zähler wird geladen …";
+
+  try {
+    const response = await fetch("/api/counter", { method, cache: "no-store" });
+    if (!response.ok) throw new Error("Counter request failed");
+    const { total } = await response.json();
+    if (!Number.isSafeInteger(total) || total < 0) throw new Error("Invalid counter");
+    count.value = formatCount.format(total);
+    countStatus.textContent = method === "POST" ? "Klick gespeichert." : "";
+    counterReady = true;
+  } catch {
+    countStatus.textContent = method === "POST"
+      ? "Klick konnte nicht bestätigt werden. Ruf zuerst den aktuellen Stand ab."
+      : "Zähler derzeit nicht erreichbar.";
+    counterReady = false;
+  } finally {
+    countAdd.disabled = !counterReady;
+    countRefresh.disabled = false;
+  }
+}
+
+countAdd.onclick = () => updateCounter("POST");
+countRefresh.onclick = () => updateCounter();
+updateCounter();
